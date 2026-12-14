@@ -1,0 +1,30 @@
+# Maxfiy sozlamalar (admin kaliti, baza paroli)
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Server ma'lumotlari (yozuvlar va sinov bazasi — GitHub'ga yuklanmaydi)
+server/recordings/
+*.db
+*.db-shm
+*.db-wal
+
+# Android yig'ish
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+.idea/
+*.iml
+
+# Yig'ilgan fayllar (APK GitHub Releases orqali tarqatiladi)
+dist/
+*.apk
+*.keystore
+*.jks

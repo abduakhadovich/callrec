@@ -1,0 +1,21 @@
+[Unit]
+Description=CallRec server
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=callrec
+Group=callrec
+WorkingDirectory=/opt/callrec
+EnvironmentFile=/opt/callrec/.env
+# WebSocket ulanishlari xotirada: faqat 1 worker
+ExecStart=/opt/callrec/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/recordings
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

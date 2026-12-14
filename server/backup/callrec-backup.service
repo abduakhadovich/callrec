@@ -1,0 +1,11 @@
+[Unit]
+Description=CallRec kunlik baza zaxirasi
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=callrec
+Group=callrec
+ExecStart=/opt/callrec/backup.sh
+Nice=10
+IOSchedulingClass=idle

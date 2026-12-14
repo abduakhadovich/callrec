@@ -1,0 +1,10 @@
+[Unit]
+Description=CallRec kunlik baza zaxirasi (har kuni 12:30; server o'chiq bo'lsa yonganda)
+
+[Timer]
+OnCalendar=*-*-* 12:30:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target
